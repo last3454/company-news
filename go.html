@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>원문으로 이동</title>
+<style>body{font:15px/1.6 -apple-system,"Apple SD Gothic Neo",sans-serif;margin:0;padding:48px 24px;text-align:center;color:#222}
+a{color:#0a58d6;word-break:break-all}.u{margin:16px auto;max-width:640px;color:#666;font-size:13px;word-break:break-all}</style></head>
+<body><p id="m">원문으로 이동 중…</p><p class="u" id="u"></p><p><a id="go" href="#" hidden>이동하기</a></p>
+<script>
+/* Webex Embedded App 은 등록된 도메인(last3454.github.io)만 시스템 브라우저로 열 수 있다.
+   그래서 이 페이지를 시스템 브라우저로 연 뒤 실제 원문으로 보낸다.
+   허용 목록(ALLOW)에 있는 호스트로만 자동 이동하고, 그 밖의 주소는 사용자가 직접 눌러야 이동한다. */
+var ALLOW=["awesome-blogs.petabytes.org","blog.banksalad.com","blog.gaerae.com","blog.outsider.ne.kr","brunch.co.kr","corp.banksalad.com","d2.naver.com","discuss.pytorch.kr","engineering.linecorp.com","green1229.tistory.com","helloworld.kurly.com","hyperconnect.github.io","insight.infograb.net","jeho.page","julian-adv.github.io","kyoungwon.me","medium.com","meetup.nhncloud.com","meetup.toast.com","news.hada.io","now-hacked.com","roboco.io","tech.devsisters.com","tech.kakao.com","tech.kakaobank.com","tech.kakaoenterprise.com","tech.kakaopay.com","tech.socar.kr","tech.socarcorp.kr","techblog.lycorp.co.jp","techblog.musinsa.com","techblog.woowahan.com","techblog.yogiyo.co.kr","thefarmersfront.github.io","toss.tech","velog.io","www.44bits.io","yozm.wishket.com","zzsza.github.io"];
+(function(){
+  var raw=new URLSearchParams(location.search).get("u")||"", url=null;
+  try{ url=new URL(raw); }catch(e){}
+  var m=document.getElementById("m"), u=document.getElementById("u"), g=document.getElementById("go");
+  if(!url||!/^https?:$/.test(url.protocol)){ m.textContent="열 수 없는 주소입니다."; return; }
+  u.textContent=url.href; g.href=url.href; g.rel="noopener noreferrer";
+  if(ALLOW.indexOf(url.hostname)>=0){ location.replace(url.href); }
+  else{ m.textContent="아래 주소로 이동하려면 눌러 주세요."; g.hidden=false; }
+})();
+</script></body></html>
